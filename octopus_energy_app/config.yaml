@@ -1,0 +1,21 @@
+name: "Octopus Energy API Reader"
+version: "0.1.1"
+slug: octopus_energy_api_reader
+description: "Reads electricity prices from the Octopus Energy Germany API and makes them available to Home Assistant."
+arch:
+  - amd64
+  - aarch64
+init: false
+
+homeassistant_api: true
+startup: application
+
+options:
+  email: ""
+  password: ""
+  accountNumber: ""
+
+schema:
+  email: email
+  password: password
+  accountNumber: str(10,10)
