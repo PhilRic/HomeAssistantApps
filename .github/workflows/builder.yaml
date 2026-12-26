@@ -1,0 +1,61 @@
+name: Builder
+
+# Builds every app folder that has a config.yaml. On main, the images are published to the
+# GitHub Container Registry. A version that is already published is never overwritten, so a
+# new image needs a new `version` in the app's config.yaml.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*/**"
+      - "!**/*.md"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "*/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+concurrency:
+  group: builder-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  find-apps:
+    name: Find apps
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.apps.outputs.apps }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find app folders
+        id: apps
+        run: |
+          apps=$(find . -mindepth 2 -maxdepth 2 -name config.yaml -printf '%h\n' | sed 's|^\./||' | sort | jq -Rnc '[inputs]')
+          echo "apps=${apps}" | tee -a "$GITHUB_OUTPUT"
+
+  build-app:
+    name: Build ${{ matrix.app }}
+    needs: find-apps
+    if: needs.find-apps.outputs.apps != '[]'
+    permissions:
+      contents: read
+      id-token: write # Cosign signing
+      packages: write # Push to the GitHub Container Registry
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.find-apps.outputs.apps) }}
+    uses: ./.github/workflows/build-app.yaml
+    with:
+      app: ${{ matrix.app }}
+      publish: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}

@@ -1,6 +1,7 @@
 name: "Octopus Energy API Reader"
-version: "0.1.1"
+version: "0.1.2"
 slug: octopus_energy_api_reader
+image: ghcr.io/philric/octopus_energy_api_reader
 description: "Reads electricity prices from the Octopus Energy Germany API and makes them available to Home Assistant."
 arch:
   - amd64

@@ -13,11 +13,14 @@ Each app has its own folder with its documentation and changelog.
 
 ## Installation
 
-1. In Home Assistant, open **Settings → Apps → App store**.
-2. Open the three-dot menu, choose **Repositories** and add this URL:
-   `https://github.com/PhilRic/HomeAssistantApps`
-3. Reload the store, open the app you want and click **Install**.
-4. Fill in the app's **Configuration** tab, then start the app. The required options are described
+1. Add this repository to your Home Assistant:
+
+   [![Add this repository to your Home Assistant.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FPhilRic%2FHomeAssistantApps)
+
+   If the button does not work, open **Settings → Apps → App store**, choose **Repositories** in
+   the three-dot menu and add this URL: `https://github.com/PhilRic/HomeAssistantApps`
+2. Reload the store, open the app you want and click **Install**.
+3. Fill in the app's **Configuration** tab, then start the app. The required options are described
    in the app's documentation.
 
 The exact menu names can differ between Home Assistant versions.

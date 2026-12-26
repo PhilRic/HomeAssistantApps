@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Home Assistant now downloads a prebuilt image instead of building the app on your device. The
+  app itself works as before.
+
 ## 0.1.1
 
 - Checks every minute whether `sensor.octopus_energy_price_forecast` still exists and publishes
