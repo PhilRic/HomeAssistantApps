@@ -1,5 +1,7 @@
 # Home Assistant Apps
 
+**English** | [Deutsch](./README.de.md)
+
 A collection of apps for Home Assistant. Add this repository once, then install the apps you
 want from the app store.
 
@@ -7,7 +9,7 @@ want from the app store.
 
 | App | Description |
 | --- | --- |
-| [Octopus Energy API Reader](#octopus-energy-api-reader) | Publishes current and upcoming dynamicOctopus electricity prices as `sensor.octopus_energy_price_forecast`. |
+| [Octopus Energy API Reader](#octopus-energy-api-reader) | Publishes your current Octopus Energy electricity price and the prices of today and tomorrow as `sensor.octopus_energy_price_forecast`. |
 
 Each app has its own folder with its documentation and changelog.
 
@@ -27,8 +29,13 @@ The exact menu names can differ between Home Assistant versions.
 
 ## Octopus Energy API Reader
 
-Reads your dynamic electricity prices (15-minute slots) from the Octopus Energy Germany API and
-publishes them as a sensor.
+Reads your electricity prices from the Octopus Energy Germany API and publishes them as a sensor.
+Supports dynamicOctopus (15-minute prices), time-window tariffs such as Octopus Go and Heat, and
+fixed prices.
+
+> **Only the dynamic tariff (dynamicOctopus) has been tested with a real account.** Fixed-price
+> and time-window tariffs such as Octopus Go and Heat are untested. Compare the prices with your
+> contract before you rely on them.
 
 [Documentation](./octopus_energy_app/DOCS.md) · [Changelog](./octopus_energy_app/CHANGELOG.md)
 
@@ -37,8 +44,8 @@ publishes them as a sensor.
 
 **Requirements**
 
-- An Octopus Energy Germany account with the **dynamicOctopus** tariff and an installed smart meter.
-  Without it the API returns an empty price list.
+- An Octopus Energy Germany account with an active electricity tariff. **dynamicOctopus** also
+  needs an installed smart meter, otherwise the API returns no prices.
 - Your Octopus Energy login (email and password) and your account number (it starts with `A-`).
 
 **Important notes**
